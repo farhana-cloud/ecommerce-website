@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEasy - Perfect E-Commerce</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>ShopEasy</h2>
+            </div>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="#" class="nav-link" data-page="home">Home</a>
+                <a href="#" class="nav-link" data-page="login" id="loginNav">Login</a>
+                <a href="#" class="nav-link" data-page="signup" id="signupNav">Signup</a>
+                <a href="#" class="nav-link" data-page="cart" id="cartNav">
+                    Cart <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <a href="#" class="nav-link hidden" id="logoutNav">Logout</a>
+            </div>
+            
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <div class="page" id="homePage">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Featured Products</h1>
+                    
+                    <!-- Filters -->
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label for="categoryFilter" class="form-label">Category</label>
+                            <select id="categoryFilter" class="form-control">
+                                <option value="All">All Categories</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Clothing">Clothing</option>
+                                <option value="Books">Books</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="priceRange" class="form-label">Max Price: $<span id="priceValue">1500</span></label>
+                            <input type="range" id="priceRange" min="0" max="1500" value="1500" class="price-slider">
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="searchInput" class="form-label">Search</label>
+                            <div class="search-wrapper">
+                                <input type="text" id="searchInput" class="form-control" placeholder="Search products...">
+                                <div class="search-loading hidden" id="searchLoading">
+                                    <div class="mini-spinner"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Products Grid -->
+                <div class="products-grid" id="productsGrid">
+                    <!-- Skeleton loading will be shown here initially -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Page -->
+        <div class="page hidden" id="loginPage">
+            <div class="container">
+                <div class="auth-container">
+                    <div class="card">
+                        <div class="card__body">
+                            <h2>Login</h2>
+                            <form id="loginForm" class="auth-form">
+                                <div class="form-group">
+                                    <label for="loginEmail" class="form-label">Email</label>
+                                    <input type="email" id="loginEmail" class="form-control" required>
+                                    <div class="field-error" id="loginEmailError"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="loginPassword" class="form-label">Password</label>
+                                    <input type="password" id="loginPassword" class="form-control" required>
+                                    <div class="field-error" id="loginPasswordError"></div>
+                                </div>
+                                <button type="submit" class="btn btn--primary btn--full-width" id="loginBtn">
+                                    <span class="btn-text">Login</span>
+                                    <div class="btn-spinner hidden">
+                                        <div class="mini-spinner"></div>
+                                    </div>
+                                </button>
+                                <div class="auth-message" id="loginMessage"></div>
+                            </form>
+                            <p class="auth-link">
+                                Don't have an account? 
+                                <a href="#" data-page="signup">Sign up here</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Signup Page -->
+        <div class="page hidden" id="signupPage">
+            <div class="container">
+                <div class="auth-container">
+                    <div class="card">
+                        <div class="card__body">
+                            <h2>Sign Up</h2>
+                            <form id="signupForm" class="auth-form">
+                                <div class="form-group">
+                                    <label for="signupName" class="form-label">Full Name</label>
+                                    <input type="text" id="signupName" class="form-control" required>
+                                    <div class="field-error" id="signupNameError"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="signupEmail" class="form-label">Email</label>
+                                    <input type="email" id="signupEmail" class="form-control" required>
+                                    <div class="field-error" id="signupEmailError"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="signupPassword" class="form-label">Password</label>
+                                    <input type="password" id="signupPassword" class="form-control" required>
+                                    <div class="password-strength" id="passwordStrength"></div>
+                                    <div class="field-error" id="signupPasswordError"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="confirmPassword" class="form-label">Confirm Password</label>
+                                    <input type="password" id="confirmPassword" class="form-control" required>
+                                    <div class="field-error" id="confirmPasswordError"></div>
+                                </div>
+                                <button type="submit" class="btn btn--primary btn--full-width" id="signupBtn">
+                                    <span class="btn-text">Sign Up</span>
+                                    <div class="btn-spinner hidden">
+                                        <div class="mini-spinner"></div>
+                                    </div>
+                                </button>
+                                <div class="auth-message" id="signupMessage"></div>
+                            </form>
+                            <p class="auth-link">
+                                Already have an account? 
+                                <a href="#" data-page="login">Login here</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Page -->
+        <div class="page hidden" id="cartPage">
+            <div class="container">
+                <h1>Shopping Cart</h1>
+                <div class="cart-loading hidden" id="cartLoading">
+                    <div class="spinner"></div>
+                    <p>Loading your cart...</p>
+                </div>
+                <div id="cartContent">
+                    <!-- Cart items will be dynamically loaded here -->
+                </div>
+                <div class="cart-total" id="cartTotal">
+                    <h3>Total: $0.00</h3>
+                    <button class="btn btn--primary btn--full-width" id="checkoutBtn" disabled>
+                        Proceed to Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>ShopEasy</h4>
+                    <p>Your trusted online shopping destination</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: support@shopeasy.com</p>
+                    <p>Phone: (555) 123-4567</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" target="_blank">Facebook</a>
+                        <a href="#" target="_blank">Twitter</a>
+                        <a href="#" target="_blank">Instagram</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ShopEasy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay hidden" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Modals -->
+    <div class="modal hidden" id="authRequiredModal">
+        <div class="modal-content">
+            <div class="card">
+                <div class="card__body">
+                    <h3>Login Required</h3>
+                    <p>Please login to access your cart and make purchases.</p>
+                    <div class="modal-actions">
+                        <button class="btn btn--primary" data-page="login">Login</button>
+                        <button class="btn btn--secondary" id="closeAuthModal">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal hidden" id="confirmModal">
+        <div class="modal-content">
+            <div class="card">
+                <div class="card__body">
+                    <h3 id="confirmTitle">Confirm Action</h3>
+                    <p id="confirmMessage">Are you sure you want to perform this action?</p>
+                    <div class="modal-actions">
+                        <button class="btn btn--primary" id="confirmYes">Yes</button>
+                        <button class="btn btn--secondary" id="confirmNo">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
